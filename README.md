@@ -53,7 +53,9 @@ Prereleases are published here too, and stable installs never see them. Opt in p
 ORI_CHANNEL=alpha curl -fsSL https://openrouter.ai/labs/ori/install.sh | bash
 ```
 
-An existing install can take a single alpha build with `ori update --alpha`, and return with `ori update --stable`. Neither is a persisted subscription. The alpha pointer is the `version-alpha` file on this repo's default branch, because the `openrouter.ai/labs/ori` proxy serves only the non-prerelease latest.
+An existing install moves to alpha with `ori update --alpha` and back with `ori update --stable`. Both save the choice as `channel` in `~/.ori/config.json`, before the install starts, so later updates keep that channel even if this one fails, unless a higher-priority setting such as `ORI_CHANNEL` in the environment picks another. The alpha pointer is the `version-alpha` file on this repo's default branch, because the `openrouter.ai/labs/ori` proxy serves only the non-prerelease latest.
+
+An alpha build checks and updates on alpha unless a setting chooses another channel. `ori --version` and `ori doctor` name the channel and where it comes from, for example `stable, from ~/.ori/config.json`: remove `channel` from that file to return to alpha.
 
 ## Reporting a problem
 
