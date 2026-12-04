@@ -57,6 +57,14 @@ An existing install moves to alpha with `ori update --alpha` and back with `ori 
 
 An alpha build checks and updates on alpha unless a setting chooses another channel. `ori --version` and `ori doctor` name the channel and where it comes from, even with the update check off, for example `stable, from ~/.ori/config.json`: remove `channel` from that file to return to alpha.
 
+## Desktop app
+
+This link always downloads the newest stable build of the macOS app:
+
+`https://github.com/OpenRouterLabs/ori-releases/releases/latest/download/ori-desktop-darwin-arm64.dmg`
+
+Swap `arm64` for `x64` on an Intel Mac. Each alpha release carries its own desktop app.
+
 ## Reporting a problem
 
 Issues and discussions are turned off here. This repo carries release artifacts only, so there is nothing to triage against its contents.
