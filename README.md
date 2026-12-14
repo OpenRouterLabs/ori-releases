@@ -20,13 +20,14 @@ Bun is not required. The executables are standalone.
 
 Once installed, `ori update` moves you to the newest release.
 
+Reviewed release notes are available as [JSON](changelog.json) and [MDX](changelog.mdx) on the main branch. Notes can arrive after a binary ships.
+
 ## What each release contains
 
 - `ori-darwin-arm64`, `ori-darwin-x64`, `ori-linux-arm64`, `ori-linux-x64`, and the `-musl` variants of the Linux builds: standalone `ori` executables.
 - `install.sh`: the installer, also served from `https://openrouter.ai/labs/ori/install.sh`.
 - `SHA256SUMS`: SHA-256 checksums for every asset in the release.
 - `version`: the immutable version string for that build.
-- `changelog.mdx`: the curated Ori release notes up to that build, rendered as the public docs changelog page.
 - `telemetry-vocabulary.json`: the log messages, metric names, span names and attribute values that build can send, which OpenRouter's telemetry ingest allowlists.
 - `launch-settings-catalog.json`: the launch settings that build reads from a managed machine's policy, which OpenRouter's Managed Machines page offers to workspace admins.
 - `LICENSE` and `NOTICE`: the terms the assets ship under.
