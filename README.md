@@ -31,7 +31,7 @@ Once installed, `ori update` moves you to the newest release.
 - `launch-settings-catalog.json`: the launch settings that build reads from a managed machine's policy, which OpenRouter's Managed Machines page offers to workspace admins.
 - `LICENSE` and `NOTICE`: the terms the assets ship under.
 
-Releases are immutable. Each one is tagged `cli-<version>-<commit>` and is never rewritten, so a pinned tag keeps resolving to the same bytes. Stable releases are kept forever. Alpha (pre-release) releases are kept for 14 days and then deleted, except the current alpha and the one before it, so pin a stable rather than an alpha.
+Each immutable release has a `cli-<version>-<commit>` tag. Stable releases are kept indefinitely. Alpha releases are eligible for deletion after seven days. We keep the two newest alphas and the one named by `version-alpha`.
 
 ## Verify a download
 
@@ -44,7 +44,7 @@ curl -fsSLO "$base/$asset"
 curl -fsSL "$base/SHA256SUMS" | awk -v name="$asset" '$2 == name' | sha256sum -c -
 ```
 
-On macOS, swap the last command for `shasum -a 256 -c -` and use `ori-darwin-arm64`. Assets are not signed, so the checksums are the verification mechanism.
+On macOS, swap the last command for `shasum -a 256 -c -` and use `ori-darwin-arm64`. Use the checksums to verify downloads on every platform.
 
 ## Alpha channel
 
