@@ -2,7 +2,7 @@
 
 Release artifacts for [Ori](https://openrouter.ai/labs/ori), OpenRouter's CLI for working with projects you already have.
 
-This is a distribution mirror, not the source. Ori is developed in a separate repository, and every file here is published by that repository's release workflow. Nothing is committed by hand, and there is no code to read: each release carries the compiled `ori` executables, the installer that fetches them, and the checksums that verify them.
+Ori's release workflow publishes the executables, installer, checksums, and source archives here. Development happens in a separate repository.
 
 ## Install
 
@@ -26,6 +26,7 @@ Reviewed release notes are available as [JSON](changelog.json) and [MDX](changel
 
 - `ori-darwin-arm64`, `ori-darwin-x64`, `ori-linux-arm64`, `ori-linux-x64`, and the `-musl` variants of the Linux builds: standalone `ori` executables.
 - `install.sh`: the installer, also served from `https://openrouter.ai/labs/ori/install.sh`.
+- `ori-source.tar.gz`: the launcher source and a selection of the Rust workspace behind `ori code`. Look under `runtime-rust/` to inspect the agent, terminal UI, and built-in features. The archive omits some workspace members and build tooling needed to compile the Rust binary.
 - `SHA256SUMS`: SHA-256 checksums for every asset in the release.
 - `version`: the immutable version string for that build.
 - `telemetry-vocabulary.json`: the log messages, metric names, span names and attribute values that build can send, which OpenRouter's telemetry ingest allowlists.
