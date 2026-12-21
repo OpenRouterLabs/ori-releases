@@ -18,6 +18,759 @@ rss: true
 
 Curated release notes for the Ori CLI, newest version first. If you are new to Ori, start with [Ori Harness](/guides/ori/harness), which covers installing Ori and running your existing agent CLI. [File Writing](/guides/ori/files) explains what Ori puts in your project.
 
+<Update label="0.20.2" description="December 18, 2026" tags={["Patch"]} rss={{ title: "Ori 0.20.2", description: "Ori 0.20.2 makes the desktop app open at once and improves desktop connections behind proxies." }}>
+
+Ori 0.20.2 makes the desktop app open at once and improves desktop connections behind proxies. Slack sends eligible member posts through Slack MCP. The Claude import is now faster and more reliable. The release also improves artifacts in store mode, the chat TUI, schedules and telemetry.
+
+## Desktop app: startup and connections
+
+- **Instant start.** The desktop app opens with no wait. A starting Ori sets itself up inside its chat.
+- **Starting status.** The sidebar says that Ori is starting. The sidebar no longer shows a connection error during startup.
+- **System proxy.** The app sends requests from its main process through the system proxy.
+- **Proxy certificates.** The app trusts the system certificate store. Connections work behind proxies that inspect TLS traffic.
+- **OpenRouter connections.** Each connection attempt to openrouter.ai has a 1 second limit. The app retries a failed connection.
+- **Updates.** The app checks for updates every 2.5 minutes. The app refreshes when it restarts for an update.
+
+## Desktop app: chats and settings
+
+- **Locked provider settings.** Chat provider settings show a required zero data retention (ZDR) setting as locked. A required training setting also shows as locked.
+- **Cost total.** The Cost and usage total stays in view when you focus a reply.
+
+## Desktop app: Claude import
+
+- **Import progress.** The app imports each claude.ai chat as it reads the chat. The import shows its progress.
+- **Keychain prompt.** The Claude import explains why macOS shows a Keychain prompt.
+- **Stale chats.** The app imports claude.ai chats whose last message reference is stale.
+- **Reimport.** You can import a chat again after you delete its thread.
+
+## Desktop app: artifacts
+
+- **Deleted artifacts.** A deleted artifact leaves Made by Ori at once.
+- **Previews.** Artifact previews sit on an inset paper with tighter corners. Made by Ori previews have a firmer edge.
+- **Saved pages.** A saved page keeps responding after its window gets unrelated messages.
+- **Store migration.** The start-up move takes every artifact to the store. The move finishes in the background.
+- **Store mode text.** In store mode, the Ori skill and the Ori messages describe store mode.
+- **Error text.** Ori uses new words when the artifact store is not on. Ori also uses new words when an access check gets no answer.
+
+## Slack
+
+- **Slack MCP.** The intern sends eligible member posts through Slack MCP. For member messages, the intern tries Slack MCP first.
+- **Model footer.** A member message shows the model that wrote it.
+- **Intern name.** The intern reserves the name of the linked intern for member posts.
+- **Private previews.** In channels, the intern shows previews of personal files and to-dos only to you.
+- **Channel files.** The intern finds channel files across threads.
+- **Stop button.** Slack offers Stop while the intern prepares an accepted mention.
+- **Public progress.** Public progress no longer starts with a redundant preamble.
+- **Edited messages.** The intern can handle an edit to an addressed message silently.
+- **Slack Connect.** The intern handles a Slack Connect turn once, even when the turn arrives with different workspace IDs.
+
+## Chat TUI
+
+- **Empty searches.** A search that finds nothing shows as a result, not as a failure.
+- **Subagent updates.** The TUI folds long subagent updates into one row by default.
+- **Resumed sessions.** Detached output stays out of the foreground after you resume a session.
+- **Browser links.** When the browser cannot open a URL, the TUI shows the whole URL. You can copy the whole URL.
+
+## CLI and Ori Code
+
+- **Restarts.** During an `ori code` restart, the CLI no longer waits for servers that already exited.
+- **Git hooks.** Ori keeps its hooks out of Git hook directories that repositories share.
+- **Carry.** Carry archives stale daemon instructions. Carry keeps connection discovery working.
+
+## Agent runtime
+
+- **Codex reasoning.** The runtime supports the Codex persistent reasoning mode when reasoning effort is off.
+- **Open tool arguments.** The OpenRouter provider keeps tool argument maps that are explicitly open.
+
+## Schedules
+
+The intern server counts overdue client deadlines that it skips on restart.
+
+## Telemetry
+
+- **Desktop updates.** The desktop app reports telemetry for updates.
+- **Slack Web API.** Slack measures the outcomes of Web API tools. These metrics carry no request data.
+- **Slack latency.** Slack measures Stop latency and reply latency from the time the webhook arrives.
+
+</Update>
+<Update label="0.20.1" description="December 17, 2026" tags={["Patch"]} rss={{ title: "Ori 0.20.1", description: "Ori 0.20.1 turns on the desktop Redesign lab by default and moves artifacts to the OpenRouter artifact store." }}>
+
+Ori 0.20.1 turns on the desktop Redesign lab by default and moves artifacts to the OpenRouter artifact store. The desktop app imports Claude chats, adds dictation in the composer and makes voice mode more reliable. Slack replies now come with explicit progress updates, and interns can reach more Slack data. The chat TUI adds SSH environments, `/autocompact` and automatic updates, and it fixes many problems with drafts, Windows input and costs.
+
+## Desktop app: Redesign lab
+
+- **On by default.** Labs lists the Redesign lab, and the lab is now on by default. The lab has its own style switch.
+- **New look.** The lab gives the whole app a new look. It also changes menus, fields and pills.
+- **Home and composer.** The lab redesigns Home and the composer. Each space has its own home page.
+- **Centered home.** The redesigned home is centered. Its cards fade while you type.
+- **Empty states.** Empty pages show illustrations and idea cards. The greeting, the empty sidebar text and the font credit are clearer.
+- **Reply details.** The lab shows what a reply did under the reply.
+- **Appearance.** Settings has an Appearance tab with a theme and a font. The tab shows only when the Redesign lab is on. Your current font stays until you pick a new font.
+- **Fields.** Fields have an outline instead of a grey fill. The composer is shorter, with more room at its sides.
+- **Quiet suggestions.** The inline completion in the composer shows as a quiet suggestion.
+- **Focus rings.** The app shows focus rings only when you use the keyboard.
+
+## Desktop app: sidebar and navigation
+
+- **Spaces.** The sidebar has a Spaces section. The app remembers the space where each chat started.
+- **Thread list.** The sidebar lists threads as one list without day headings. The sidebar shows more chats, and its filter searches all of them.
+- **Chat origin.** The sidebar shows where a chat came from and whose Ori owns it.
+- **Chat names.** A chat has the same name in the sidebar and in its header.
+- **Sidebar style.** The sidebar uses 14px text and a lighter neutral background.
+- **Sidebar order.** The sidebar keeps its order when you open a chat.
+- **Section names.** A double click no longer renames a sidebar section.
+- **Delete chats.** You can delete a single session. You can also shift-click a range of threads and delete them together.
+- **Settings sections.** Settings keeps its sections in the sidebar whenever the sidebar shows.
+- **Library headers.** The Search, Filter and New controls in library headers are quieter.
+- **Account row.** The account row starts with your name.
+
+## Desktop app: artifacts
+
+- **Artifact store.** Ori saves pages to the OpenRouter artifact store when `ORI_ARTIFACTS_STORE` is on. Made by Ori, the page view, chat cards, reply links and downloads read pages from the store.
+- **Store migration.** When Ori starts in store mode, Ori moves its disk artifacts to the store. The move retries a missing page policy and does not hold back recreated artifacts.
+- **Public links.** An Ori in store mode refuses public links.
+- **Saved pages.** A saved page carries its artifact id and its link. The saved-page host shows stored artifacts under their page policy.
+- **Share and duplicate.** You can share an artifact from the Share menu. You can duplicate an artifact, and Ori keeps working on your copy.
+- **Shared artifacts.** You can see shared artifacts without an Ori of your own.
+- **Versions.** The version menu lists the five versions that Ori keeps.
+- **Deleted artifacts.** A deleted artifact or version opens as a clear card. The owner also sees this card.
+- **Workspace list.** Made by Ori lists only the stored artifacts of the current workspace.
+- **Made by Ori pages.** Made by Ori and Scheduled have search, filters and a by-day view.
+- **Error card.** The card that says Made by Ori could not load is centered like the empty state.
+- **Fresh content.** A saved artifact shows its new content, not a cached old copy. A moved artifact shows on its old card when the window gets focus again.
+- **Home and Quick Ask.** Home and Quick Ask read artifacts from the store.
+- **Wording.** Ori calls what it makes an artifact. A reply says when Ori saved an artifact.
+- **Scrolling docs.** A doc with its own scroll box scrolls once with the pane.
+- **WebRTC.** Ori windows and the artifacts in them cannot open direct WebRTC connections.
+- **Artifact check.** The artifact check stops at abrupt comments and doctype quotes. The check also decodes HTML entities in the type of an inline module script.
+
+## Desktop app: schedules
+
+- **Slack schedules.** You can approve a schedule that Slack made from the schedule page.
+- **Run list.** A schedule page shows the next run above the past runs. Each run takes one line.
+- **Results destination.** You pick where schedule results go from one row.
+- **About rail.** The About rail shows labelled fields. Each field opens the editor.
+- **Page header.** The schedule page header has only the switch and a menu. The switch is small.
+- **Schedule list.** The rows of the Scheduled list are tidier.
+- **Cached page.** The app keeps a schedule page cached after you leave it.
+- **Workflow names.** You can rename a workflow from its edit form.
+
+## Desktop app: composer and chats
+
+- **Dictation.** You can dictate into the composer.
+- **Edit a running prompt.** You can edit the prompt of a running turn. Press the Up arrow or right-click and choose Edit.
+- **Slash menu.** The composer stays still when the slash menu opens.
+- **Suggestion chips.** Focus returns to the composer after a suggestion chip changes the draft. The app hides composer chips that do nothing.
+- **Follow-up suggestions.** The app shows follow-up suggestions again when you clear the draft.
+- **Quiet replies.** A live reply shows Working on it when it goes quiet.
+- **Feature forms.** Feature forms show as Continue and Stop cards. The first line of the form is the card title.
+- **Provider settings.** The app sends chat provider settings to the Rust runtime. The app disables a setting where it cannot apply.
+- **Slack replies.** The app resolves Slack mentions from Slack tool results. A reply names the Slack people that the intern looked up.
+- **Slack questions.** The app shows the Slack thread question above a reply that only mentions the intern.
+
+## Desktop app: Claude import
+
+- **Claude import.** The app imports Claude chats, projects and memory.
+- **Cowork chats.** Import chats shows Cowork chats in their own Claude Cowork group.
+- **Claude Desktop sign-in.** The app can import Claude chats with the Claude Desktop sign-in. The newest Claude Desktop sign-in wins.
+- **Account switch.** A failed account switch offers a retry. You can choose Use another account.
+- **Import details.** Forget clears stale imports. The import shows the correct workspace name.
+
+## Desktop app: voice mode
+
+### Follow-ups and tasks
+
+- **Running tasks.** Voice follow-ups join the running task. When a follow-up cannot join, voice mode starts it after the task ends.
+- **Queued follow-ups.** Voice mode starts queued follow-ups in order and only once.
+- **Sent messages.** Voice mode tells you what it sent in the chat.
+- **Handoffs.** Voice follow-up handoffs are smoother. Progress labels are clearer.
+- **Task end.** Voice mode knows when its task ended. Voice mode no longer assumes a task is busy when it is not.
+- **Visual requests.** Voice mode sends visual requests to the intern.
+- **Earlier answers.** Voice mode relays chat answers that came before the call.
+
+### Answers and readbacks
+
+- **Intern questions.** You can answer intern questions by voice.
+- **Readbacks.** Voice mode keeps a readback that you asked for together with a new task. Voice mode drops readbacks that a new task replaced.
+- **Replays.** Voice mode no longer replays an answer or plays replies that never started.
+- **Results.** Voice mode reads redirected results first. Voice mode says when results finish after background work.
+- **Fuller answers.** Spoken answers are more complete. Progress speech no longer cuts off mid-word.
+- **Quiet progress.** You can ask voice mode to stop narrating progress. Voice mode no longer narrates clipped relays.
+- **Busy prompts.** Voice mode no longer shows stale busy prompts.
+
+### Providers
+
+- **Grok, ElevenLabs and Qwen.** Voice mode takes spoken answers to intern questions on these providers. The app fixed other realtime bugs on Gemini, Qwen and ElevenLabs.
+- **Grok Voice.** The app refuses tool calls from a Grok Voice reply that should only speak.
+- **Gemini Live.** Gemini Live speaks intern results. Gemini Live no longer asks the same thing again.
+
+### Controls and captions
+
+- **Turn modes.** Voice mode adds a longer-pause mode and a Space mode. Voice mode waits longer before it ends a turn.
+- **Reconnects.** Voice mode reconnects after a normal close. Captions stay across reconnects. The app logs why voice mode reconnects.
+- **Captions.** The no-captions label goes away once voice mode hears you. Voice mode handles empty input transcripts.
+- **Push to talk.** Voice mode ignores a silent push to talk. Hold to talk and mute stay in place.
+- **Model name.** Voice mode names the model that it used.
+- **Voice picker.** The app hides the voice picker during a call.
+
+## Desktop app: MCP Apps
+
+- **Microphone and camera.** MCP Apps can ask for live microphone and camera clips.
+- **Open apps.** MCP Apps stay open while you chat with Ori. The app shows apps only for the connected intern.
+- **App authoring.** Ori gives MCP App authoring guidance only in Desktop turns that opt in.
+- **Errors.** An MCP App call now returns the MCP error instead of an empty result.
+
+## Desktop app: accounts and connections
+
+- **Workspace skills.** You can use the skills of your workspace in the desktop app and in Ori Code.
+- **Workspace switcher.** The switcher lists only the Ori workspaces that you joined. Manage workspaces opens the Ori workspace settings.
+- **Workspace menu.** The workspace menu ends on a full row above Manage workspaces. One thin line sits over that row. Workspaces use a rectangle stack icon in the account menu.
+- **Connect modal.** The Connect modal no longer shows the server id.
+- **Google Workspace.** You can set up and link Google accounts on the Google Workspace connection server. The delegation controls and the delegation links work.
+- **Local machine.** Connecting a local machine has one 30 second limit. On a timeout, the app names the retry reason.
+- **History loads.** The app loads the active history when you return to the window. Background reads stay passive.
+- **Caching.** The app keeps usage, thread rows and more transcripts cached.
+- **Background polls.** Periodic polls send the `X-Ori-Background-Refresh` header.
+- **Approval status.** The app updates the approval status when a task starts to need approval.
+- **Window dragging.** Native window dragging keeps working.
+
+## Local browser
+
+- **Browser controller.** Local browser uses a native browser controller. It skips stale prompts.
+- **Order flows.** Local browser waits for cart updates and enabled controls. It reads popups, custom options and single-page apps on real order flows.
+
+## Slack
+
+- **Explicit replies.** The intern delivers explicit replies with automatic progress. Replies survive a restart.
+- **Thread follow-ups.** A helper model decides whether the intern answers a follow-up in a thread.
+- **First request.** The intern can send a message from its first Slack model request.
+- **Footers.** Bot reply footers link Ori and then show the model.
+- **Hosted interns.** Slack links hosted interns from the runtime connections list.
+- **Mentions.** The intern knows its own bot user. The intern cannot stay silent on a direct mention.
+- **Broadcast mentions.** The intern disarms broadcast mentions in its thread questions.
+
+## Slack: progress and replies
+
+- **Progress cards.** The intern opens progress with an explicit update before a long task. Progress shows only when the model shares a public update. Generic working labels stay out of progress cards.
+- **Split replies.** A split reply keeps the introduction and the full answer. The intern splits an oversized continuation after Slack rejects it.
+- **Retries.** A retry of a whole reply updates the reply in place. A retry reopens the reply stream and keeps an answer from before the call.
+
+## Slack: files and Web API
+
+- **Web API.** The intern can call general Slack Web API methods in verified private contexts. The intern can also look up linked to-dos and Lists.
+- **Pasted links.** The intern reads a pasted Slack link as the correct identity in one call.
+- **File downloads.** The intern can download Slack files in turns outside Slack and in other threads. The intern streams large files to disk.
+- **Same channel.** The intern can attach files from the same channel in the requesting thread. The intern allows short thread chains.
+
+## Slack: reliability
+
+- **Restarts.** After a restart, the intern recovers the latest pending mention once.
+- **Edited requests.** The intern keeps edited requests. The intern does not replay posts that Slack never confirmed.
+- **Stop events.** A delayed Stop no longer cancels a newer queued request.
+- **Reconnects.** Thread events keep moving during reconnect rate limits. The intern retries brief input read errors for settled turns.
+- **Continuations.** The intern releases the earlier requester when it adopts a continuation.
+- **Task ownership.** The intern retries saving background task ownership after a storage failure.
+- **State migration.** Slack keeps its state in Ori metadata. The intern waits longer between retries of a failed legacy state migration.
+
+## Chat TUI
+
+- **SSH environments.** The `/env` modal sets up SSH environments and prepares them for Ori.
+- **Auto-compact.** The `/autocompact` command controls automatic compaction.
+- **MCP import.** You can import Claude Code MCP servers from `/mcp`.
+- **Latest prompt.** The TUI keeps your latest prompt in view. On submit, the TUI returns to live work.
+- **Shortcuts.** Search, help and settings have keyboard shortcuts.
+- **Follow-up suggestions.** The TUI shows the follow-up suggestion again when you clear the draft.
+
+## Chat TUI: drafts and input
+
+- **Switching chats.** Each draft stays with its conversation when you switch chats. Fresh sessions and side chats with drafts stay reachable.
+- **Stashed drafts.** The TUI warns before you quit with a stashed draft.
+- **Interrupted drafts.** The TUI recovers an interrupted draft without sharing unsent text.
+- **History changes.** Your prompt groups and drafts stay safe when history changes.
+- **Paste.** Pending paste input stays with its editor when focus changes. Pasted tabs stay through editing and submission.
+- **SSH and editors.** Drafts stay over SSH. The external editor works with paths that contain spaces.
+- **Prompt history.** Tab accepts the visible prompt history only while the TUI is idle.
+- **Slash commands.** One step resolves slash commands, paths and deferred skills. The TUI expands pasted arguments in slash commands.
+- **Skill names.** Actions keep their arguments. The TUI qualifies a skill that shadows a local command.
+- **Steering.** An interrupt stops the original turn. The TUI delivers pending steers together.
+- **Screenshots.** The TUI keeps screenshots when a feature accepts only text.
+
+## Chat TUI: file mentions
+
+- **Active workspace.** File suggestions come from the active workspace.
+- **Stale choices.** The TUI drops file choices after a reconnect or a rejected workspace change.
+- **Pending mentions.** The TUI refreshes pending file mentions without queueing a partial prompt.
+- **Similar names.** Similar filenames stay distinct in narrow paths.
+
+## Chat TUI: Windows
+
+- **Unicode input.** The TUI keeps Unicode input from the Windows console.
+- **Question editors.** Paste in a Windows question editor no longer submits the answer.
+- **Paths.** The TUI reads dropped image paths literally. Literal Windows paths stay intact in file mention completion.
+- **PowerShell errors.** A collapsed PowerShell error shows its cause.
+
+## Chat TUI: sessions and chats
+
+- **Session list.** The session list shows archived and pinned sessions. Resume rejects stale matches.
+- **Chat kinds.** The TUI marks forks, side chats, offline work and waiting work.
+- **Side chats.** Leaving a side chat returns you to the last available parent.
+- **Confirmations.** Clear and close confirmations apply to the history on screen.
+- **Read-only review.** A read-only review stays after an unacknowledged submission.
+- **Branch.** The TUI refreshes the branch when the session changes and on redraw.
+- **Empty chats.** The TUI no longer pays for summaries of empty conversations.
+
+## Chat TUI: questions, forms and feedback
+
+- **Long questions.** You can scroll long questions and review every answer.
+- **Answers.** Answers stay when you switch chats or answer a question elsewhere. Custom answers and blank submissions are distinct. Optional blanks and missing answers are distinct.
+- **Forms.** The TUI validates form values and respects cleared defaults.
+- **Action context.** Action prompts, receipts and edits stay with the chat that started them.
+- **Feedback.** The feedback form shows an editable report and requires a message. The TUI keeps your edited report after a failed send. Session images go with the feedback.
+
+## Chat TUI: costs and models
+
+- **Costs.** The TUI separates thread cost, session totals and fractional charges. Usage explains what a thread spent.
+- **Cache numbers.** The TUI reads the last cache measurement from the active thread. A fresh fork excludes inherited cache hits.
+- **Routing.** The TUI uses standard routing when fast mode is off. Model variants and capabilities stay when you search or route.
+- **Model access.** The TUI gives recovery steps for model access without repeating credentials.
+- **MCP status.** The TUI separates a requested MCP reconnect from a successful connection.
+
+## Chat TUI: tools and output
+
+- **Tool calls.** The TUI separates proposed, running and completed tool calls.
+- **Summaries.** Compact tool summaries leave out failed file operations. Edit counts no longer guess the number of files.
+- **Copy.** Copying wrapped commands and selections leaves out display line breaks. Copied source and command output have accurate ranges and gaps.
+- **Text width.** The TUI measures combined characters and session titles in terminal cells.
+- **Diffs.** Edit diffs keep full lines when the result fits.
+- **Syntax colors.** Large syntax grammars no longer overflow the stack.
+
+## CLI and Ori Code
+
+- **Auto-update.** Ori Code updates itself automatically.
+- **Workspace check.** The CLI checks the local workspace without blocking history access.
+- **Windows daemons.** The CLI recovers a missing Windows daemon. The CLI explains local pipe connections.
+- **Doctor exports.** `ori doctor` keeps your shell exports when it finds a run key.
+- **Source archive.** The public archive includes the Ori Code Rust sources.
+
+## Launchers
+
+- **Codex doctor.** `ori doctor codex --fix` repairs helper paths across path separators and symbolic links.
+- **Codex prompt.** The Codex prompt and tools match GPT-6.3 Astra.
+- **Codex settings.** Reasoning effort persists. Codex replays unknown items, and the Codex disclosure is back.
+- **Claude sign-in.** The Claude Desktop credential helper opens browser sign-in.
+- **Long context.** Claude offers a 1M row for every model with a price break.
+- **OpenCode.** OpenCode lists first-party OpenRouter models as `openrouter/openrouter/*`.
+- **JSONC configs.** Launchers reject lone commas and tokens joined to comments in JSONC configs.
+
+## Schedules
+
+- **Cron lists.** A periodic schedule accepts several crons separated by semicolons.
+- **Run proof.** The intern server names the automation in run-proof requests.
+- **Stale writers.** A stale writer can no longer clear the schedule list.
+- **Guidance.** The intern no longer gets outdated guidance about schedule destinations.
+
+## Agent runtime: compaction and turns
+
+- **Compaction room.** Automatic compaction leaves enough room for new work.
+- **Kept instructions.** Compaction keeps instruction priority and the active request. Workspace instructions stay ahead of retained tool rounds.
+- **Stop notices.** Stop notices survive compaction. A task stop affects only its task.
+- **Context count.** The context count includes only the prompts that compaction kept.
+- **Interruptions.** An interrupted turn keeps its visible text. Model history marks interrupted, failed and copied turns.
+- **Steers.** The runtime finishes the proposed tool batch before it applies a steer.
+- **Suggestions.** Follow-up suggestions apply to the latest completed answer. The runtime skips a suggestion for a cut-off answer.
+- **Reasoning effort.** The runtime applies the same reasoning effort across requests and forks.
+- **Duplicates.** A duplicated thread keeps its working directories.
+- **Session titles.** The runtime waits for an answered turn before it names a session.
+- **Feature output.** Built-in feature completions no longer have token caps.
+
+## Agent runtime: tools and files
+
+- **Workspace checks.** A tool names the active workspace and records where each command ran. The runtime checks the selected workspace again before each tool or input.
+- **FreeHand.** A failed FreeHand command reports as a failure.
+- **File writes.** Tool results separate file replacements, creations and appends.
+- **Line endings.** An edit keeps LF line endings after a loose match on CRLF search text.
+- **Decoding.** File reads flag decoding loss and recognize Unicode byte order marks.
+- **Search globs.** Search rejects rooted globs outside the workspace.
+- **Credentials.** Protected credential names match on Windows in any letter case.
+
+## Agent runtime: Windows
+
+- **Shell output.** Shell output survives an interruption and backgrounding.
+- **Console.** Piped commands run apart from the terminal console.
+- **Directories.** Shells start in the exact session directory.
+- **Errors.** Useful Windows errors survive the daemon boundary.
+- **PowerShell.** PowerShell models get native script and encoding examples.
+- **File locks.** Local commands share file locks and launch separately.
+
+## MCP
+
+- **Cold servers.** Ori waits 10 seconds for your MCP servers to start. Ori logs the timing for each server.
+- **Reconnects.** Ori waits for the old server process to exit before it starts a new one.
+- **Headers helper.** Removing a headers helper also removes its authorization.
+- **Watchdog.** The runtime checks that MCP servers stay alive.
+
+## Intern server
+
+- **State directory.** The intern server refuses to start on a state directory that another server uses.
+- **Grants and webhooks.** The intern server skips stale grants. Webhook listeners time out.
+- **Launch identity.** Automatic recovery and history reads keep the original launch identity.
+- **Usage ledger.** The usage ledger records each call once. The ledger fills in background batches after startup.
+
+## Telemetry
+
+- **OpenRouter tags.** OpenRouter requests carry session and turn origin tags.
+- **Turn ends.** The runtime reports turns that end too early.
+- **First reply.** The app measures the time to the first reply text.
+- **Fallback model.** Each step attempt records the fallback model that answered.
+- **Compaction errors.** Compaction spans record their error status. Ori filters OTLP logs.
+- **Process pressure.** The runtime reports process I/O pressure.
+
+</Update>
+<Update label="0.20.0" description="December 16, 2026" tags={["Breaking","Minor"]} rss={{ title: "Ori 0.20.0", description: "Ori 0.20.0 brings back Spaces in the desktop app behind the alpha flag." }}>
+
+Ori 0.20.0 brings back Spaces in the desktop app behind the alpha flag. Each space now has its own chats, schedules and pages. Labs adds Local browser for interns and MCP Apps, and Slack can continue a Desktop or web session with `!continue`. The release also adds editable follow-up suggestions, schedule creation on the Scheduled page, Codex model catalog changes and removes the run slot limit.
+
+## Breaking changes
+
+- **Run slot limit.** The runtime no longer queues top-level runs past a CPU-based slot limit. All top-level runs start at once again.
+
+## Desktop app: Spaces
+
+- **Spaces return.** The app shows Spaces again when the alpha flag or a launch override is on.
+- **Separate content.** Each space has its own chats, schedules and pages.
+- **Space threads.** A conversation in a space can start threads. The runtime loads the `start_thread` tool in spaces.
+- **Space names.** The chat header shows the full name of a space.
+
+## Desktop app: Labs
+
+- **Local browser.** Interns can use a local browser when you turn on its Labs switch. The switch is off by default.
+- **Browser notice.** The intern knows when a connected computer has Local browser on.
+- **Access boundary.** The Local browser text says that your Mac access controls what the intern can reach. The Labs switch does not set this boundary.
+- **MCP Apps.** The app hosts MCP Apps when you turn on its Labs switch. The runtime serves MCP Apps that require authentication.
+
+## Desktop app: schedules and pages
+
+- **New schedules.** You can create a schedule from the Scheduled page.
+- **Empty Scheduled.** An empty Scheduled page shows what a schedule leaves behind.
+- **Weekly days.** The app shows the days only for a weekly schedule.
+- **Ask from pages.** You can ask Ori from any page. The page stays in view while you ask.
+- **Doc pages.** A doc page ends at its content. The page shows its bottom edge and corners.
+
+## Desktop app: composer and follow-ups
+
+- **Follow-up suggestions.** The desktop app and the terminal suggest follow-up messages. You can edit a suggestion before you send it.
+- **Suggestion alignment.** The suggested message lines up with the composer text.
+- **Typed line.** The bottom fade of the composer no longer covers the line that you type.
+
+## Desktop app: voice mode
+
+- **Voice recaps.** Voice mode no longer repeats a recap that an interruption cut off.
+- **Handoffs.** Voice handoffs are more reliable.
+
+## Desktop app: sign-in and connections
+
+- **Expired sessions.** The app asks you to sign in again when your session expires. The Try Again button retries the attach.
+- **Browser sign-in.** The app shows the connection when Ori gets focus after browser sign-in.
+
+## Slack
+
+- **Continue sessions.** The `!continue` command continues a Desktop or web session in a Slack thread.
+- **Who can continue.** The person who opened the Desktop session can continue it from Slack. Ori matches that person to the creator of the intern.
+- **Working plan.** The working plan card shows only the steps that the intern narrates in prose.
+- **Separate answers.** Answers in the desktop app and on the web stay out of the Slack thread.
+- **Thread tools.** The runtime hides Slack thread tools outside Slack.
+
+## Slack: reliability
+
+- **Muted continuations.** The intern keeps its earlier reply when an adopted continuation mutes the thread.
+- **Input retries.** The intern retries brief input read errors before it delivers external turns.
+- **Shutdown.** The intern sends pending Slack deliveries before it shuts down.
+- **Queued hints.** The intern releases held files and open streams when you withdraw or cancel a queued hint.
+
+## Chat TUI
+
+- **Composer lines.** The composer shows its lines again.
+- **Chevrons.** Chevrons replace the left rails in the transcript.
+- **Selections.** The TUI clips a transcript selection to the transcript.
+
+## Launchers: Codex
+
+- **Model catalog.** The Codex model catalog uses the entries that ship with Codex.
+- **OpenRouter models.** Codex loads the full OpenRouter model list.
+- **Catalog fallback.** Codex uses the OpenRouter list when it cannot write the launch catalog.
+- **Latest aliases.** The Codex CLI admits the exact model behind a listed `~latest` entry.
+- **Local providers.** Codex refuses `--oss` and `--local-provider`. The refusal points you to plain `codex`.
+- **Reserved marketplaces.** Codex setup asks administrators to rename a plugin marketplace that uses a reserved name.
+
+## Launchers: Claude
+
+- **Latest aliases.** Claude admits the exact ids behind `~latest` aliases.
+- **Long context.** The allowlist for `[1m]` models matches the other model lists.
+
+## Setup
+
+- **Stripe proxy.** Setup uses the Stripe proxy when `ALL_PROXY` points to a SOCKS proxy.
+- **Bun installs.** Setup sends Bun installs through the local proxy on Stripe laptops.
+- **Refresh helper.** A waiting refresh helper stops when a later setup replaced it.
+- **Carry migrations.** Carry gives owners concrete next steps for a migration.
+
+## Schedules
+
+- **One-shot status.** A one-shot schedule keeps its Completed status when Ori skips it. The status also stays when the schedule expires offline or does not change.
+- **Refused runs.** The intern server logs the reason when the platform refuses a schedule run.
+
+## Intern server and runtime
+
+- **Idle status.** The `/api/idle` endpoint reports busy only while session work runs.
+- **Usage reads.** The agent API logs the timing and progress of each phase for slow usage reads.
+- **Compaction.** Compaction cuts the history at the correct entry on a new branch.
+- **Thread names.** Ori reads an underscore in a thread name as a literal underscore.
+- **Artifact checks.** The artifact check also scans style text and module script text that spans several parts.
+
+</Update>
+<Update label="0.19.0" description="December 14, 2026" tags={["Breaking","Minor"]} rss={{ title: "Ori 0.19.0", description: "Ori 0.19.0 redesigns the desktop app chat, adds a Labs pane for experimental features, and makes voice mode a persistent call that follows you across chats." }}>
+
+Ori 0.19.0 redesigns the desktop app chat, adds a Labs pane for experimental features, and makes voice mode a persistent call that follows you across chats. Administrator Profile model lists now apply in every launcher, Ori Code and the desktop app. The chat TUI has a new design, and Slack streaming is more reliable. The feature SDK and environment connections have breaking changes, and the release adds one-shot schedules, new built-in skills and wider telemetry support.
+
+## Breaking changes
+
+- **Feature SDK.** The SDK splits the feature protocols into separate protocols. The SDK client groups its methods by resource. Feature authors must update their imports and their client calls.
+- **Runtime contracts.** The runtime defines v1 protobuf contracts. Environment connections now use gRPC. An environment that connects to the runtime must use the new gRPC connection.
+
+## Desktop app: voice mode
+
+- **Persistent call.** A voice call continues when you switch chats. A call bar stays on screen during the call.
+- **Start from the composer.** You can start voice mode from the composer. Voice mode waits for a finished thought before it sends your speech.
+- **Typed tasks.** Voice mode can check a typed task and stop it. Voice transcripts stay in the chat.
+- **Approvals and questions.** The voice panel shows intern approvals and intern questions. The app plays a chime for each one.
+- **Voice picker.** You pick the assistant voice in the voice panel. The model setting and the progress setting are under Advanced.
+- **Call controls.** The app warns before voice mode hangs up. The call bar shows the call cost and opens the microphone settings.
+- **Gemini voice.** The app offers Gemini 3.8 Live, the Gemini voice model that OpenRouter serves.
+- **Chat context.** A voice session receives the recent messages of the chat at start and at reconnect.
+- **Spoken answers.** The output limit no longer cuts off a spoken answer.
+- **Status.** The app removes a stale voice status when the intern result arrives. A voice task handoff follows the chat settings and the chat status.
+- **Model list.** The administrator model list in `ORI_MODELS` does not apply to realtime voice.
+
+## Desktop app: Settings and Labs
+
+- **Labs.** Settings has a Labs pane. The pane lists all experimental features, with one switch for each feature. Voice mode is on this list.
+- **Settings layout.** Settings has its own sidebar. Settings no longer shows the composer.
+- **Spaces.** The app no longer has Spaces.
+
+## Desktop app: chat and replies
+
+- **Chat import.** The app imports chats from Ori Claude profiles. The app also imports chats from recorded Claude and Codex home directories.
+- **New chat.** A new chat shows a greeting with the composer below it.
+- **Composer chips.** The composer suggests app chips, schedule chips and file type chips while you write.
+- **Sent messages.** Your sent message stays in place while the reply writes. You can view sent pasted text in the side pane.
+- **Reply writing.** The app writes a reply out smoothly. The reply text stays still while it grows.
+- **Ended replies.** A reply keeps its row and its text when it ends or when you stop it.
+- **Reply menu.** A menu beside the reply model shows the time, the retry action and the costs.
+- **Ratings.** You can rate a reply with a thumbs up or a thumbs down. The thumbs sit together, and you can clear a rating.
+- **Sources.** Web searches and sources show as one quiet line under the reply.
+- **Step line.** The step line groups steps by app. The line starts with the model logo.
+- **Subagents.** Subagents show as lanes inside the reply that started them.
+- **Background updates.** Background updates show as quiet timeline lines.
+- **Notices.** A notice names its sender and shows how its run ended.
+- **Links.** A reply links pull request references and issue references when they resolve.
+- **Slack transcripts.** Slack transcripts show Slack tags and the origin of each message.
+
+## Desktop app: turn results and files
+
+- **Results frame.** One results frame lists the changes of a turn. Error turns have a new style.
+- **Written files.** Written files show as rows. The file pane has one header.
+- **Change chip.** The artifact change chip closes after you send a prompt.
+
+## Desktop app: navigation and menus
+
+- **Sidebar.** The sidebar is more compact. You open the options of a chat from its title.
+- **Menus.** Menus have a header, compact rows and a quiet focus style.
+- **Model picker.** The model picker opens on a short list. The full list keeps your favorites and recent models.
+- **App logos.** An app logo stays in place while its icon loads.
+- **Connect card.** You can close the connect card on the home screen.
+
+## Desktop app: scheduled runs
+
+- **Timer line.** When a long scheduled run stops early, the app keeps a later timer line.
+- **Instructions.** The app hides the instructions of a scheduled run. Long lines stay inside the column.
+
+## Desktop app: read marks and approvals
+
+- **Read loops.** The app no longer marks the open chat as read in a loop. Two open copies of Ori also no longer do this.
+- **Read refresh.** The app skips the refresh when a read action changes nothing.
+- **Personal interns.** Read actions in the personal intern sidebar now update the chat list.
+- **Tray menu.** The tray menu keeps Mark all as seen when five or more approvals fill the menu.
+- **Approval state.** The app clears a stale approval flag when a turn settles. The app also clears it when a follow-up turn starts.
+
+## Desktop app: reliability
+
+- **Faster follow-ups.** The app sends a follow-up before the stream opens. The first input also overlaps with the stream opening.
+- **Steering.** A steer stays under Steering until the followed turn records it.
+- **Stop.** The Stop button works while the app checks the model against the catalog.
+- **Retries.** A retry of a message that the backend never received keeps your typed text. A retry also keeps the required reply text until the retries end.
+- **Failed reads.** The app waits longer before it asks an intern again after repeated session read failures. The app also waits longer before it reopens a stream that the server refused with 401.
+- **Deleted interns.** The app no longer asks deleted interns for their sessions.
+- **Math.** The app fixed small problems in LaTeX math rendering.
+- **Telemetry notice.** The app no longer shows the launch telemetry notice.
+
+## Desktop app: accounts and connections
+
+- **Shared accounts.** The app names the owner of a shared account. The app also names the server that Connect signs in to.
+- **Setup links.** A connection setup link opens your own account, never the account of a teammate.
+- **Created Oris.** You can reach a shared Ori that you created, even when you do not administer it.
+- **Workspace choice.** The app clears a refused workspace choice when you attach the same account again.
+- **Zendesk.** The app reconnects and sets up Zendesk on the workspace Connections sign-in route.
+- **Manage dialog.** The manage dialog offers an own account for everyone. The dialog also offers schedules.
+- **Sign-out.** The app no longer loses sign-in grants when a refresh and a sign-out happen together.
+
+## Chat TUI
+
+- **New design.** The TUI has a new header, welcome screen, composer and inline pickers.
+- **Compact transcript.** Compact is now the default transcript style.
+- **Question deck.** The question deck highlights the question and the active option.
+- **Exploration.** The TUI groups exploration steps. You can inspect live results and preview attachments.
+- **Mermaid.** The TUI renders Mermaid diagrams.
+- **Worktrees.** The TUI copies local settings into a new worktree.
+- **Activity.** The Activity view stays responsive. Your selection stays when you scroll.
+- **Turn alert.** The turn alert is off by default. You can turn it on in `/settings`.
+- **Cache breaks.** Cache breaks are now opt-in.
+- **Model names.** `/model` accepts a unique short name when a Profile model list applies.
+- **Theme colors.** Interactive controls use the theme colors again.
+
+## Slack
+
+- **Delete messages.** An intern can delete its own messages and files.
+- **Edited messages.** When you edit a message, the edit steers the running turn.
+- **Sent by footer.** The Sent by footer on a member post names the models that the turn used.
+- **Mute commands.** The `!mute` and `!unmute` commands are gone. The intern mutes silently through a tool.
+- **Channel messages.** The intern stays quiet on channel messages that do not address it. The intern keeps its replies concise.
+- **Turn subjects.** Slack accepts `clerk:<user>` turn subjects as well as `slack:<team>:<user>` subjects.
+- **Slack tools.** A Slack session loads the core Slack tools at start.
+
+## Slack: streaming and recovery
+
+- **Kept replies.** A streamed reply stays when a later continuation calls `stay_silent` or ends with `NOTHING_TO_POST`.
+- **Hidden markers.** The intern hides `NOTHING_TO_POST` markers during streaming and settlement.
+- **Reconnects.** A turn survives a brief input read error during a reconnect. The intern adopts running and settled inputs after a reconnect.
+- **Background waits.** A stream that waits for background work survives a reconnect. The task stream stays continuous until a new Slack message arrives.
+- **Filler streams.** The intern discards a filler stream when the turn fails before it sends.
+- **Restart recovery.** After a restart, the intern discards standalone silent turns and muted turns. The intern keeps shared replies.
+- **Late settlement.** A late settlement keeps the newer turn state. An idle exit no longer stops a newly started turn.
+- **Stream handoffs.** The intern tracks the stream owner across handoffs. Reply order no longer breaks on a silent outcome.
+- **Attachments.** The intern keeps turn attachments on disk until the turn settles.
+
+## CLI and Ori Code
+
+- **Model lists.** Ori Code enforces the administrator model list. Ori Code also reads `ORI_MODELS` locally.
+- **Blocked aliases.** Ori Code refuses an alias that points to a blocked model. When the catalog is not reachable, Ori Code names the alias.
+- **Model refusals.** Ori Code shows the exact model refusal that the agent reports.
+- **Windows.** `/rename` and `/feedback` work again on Windows.
+- **MCP sign-in.** The CLI signs in to MCP servers with the Ori client ID metadata document.
+- **Instructions file.** Ori follows a symbolic link to an instructions file in a base directory.
+
+## Sign-in and credentials
+
+- **Shared credentials.** Ori Code uses the same credential source as the other commands. Ori Code accepts newer login records.
+- **Token refresh.** Sign-in keeps existing OIDC grants. Ori Code refreshes a token that the server rejects.
+- **OpenRouter login.** OpenRouter login is now one flow. Ori Code uses the login method that you chose.
+- **OpenRouter tokens.** A session token works when the static API key is blank.
+- **Symbolic links.** Workspace login and logout refuse to run when the workspace `.ori` directory is a symbolic link.
+
+## Launchers: Codex
+
+- **Plugins.** Codex setup adds the workspace plugin store to the Codex app. Setup installs the plugin marketplace before Codex first starts. Reset removes the plugin store.
+- **Other providers.** Codex forks a thread that another provider started. Codex no longer resumes that thread.
+- **Model list.** Codex follows the managed profile model list and start model. Codex checks managed models before the route probe.
+- **Help and version.** The `--help` and `--version` options skip the model checks.
+- **Catalogs.** Each Codex launch has its own catalog. The picker and the slots match what the server enforces.
+- **Reset.** Reset works past a commented triple quote. After a provider switch, reset restores the original profile.
+- **Login ties.** Setup refresh, ownership and cleanup follow the desktop login.
+- **Config limits.** Codex clamps inline agents tables and configured profiles. Codex also clamps the fallback for daemon slots.
+
+## Launchers: Claude
+
+- **Model list.** Claude Code and Claude Desktop follow the administrator Profile model list and start model.
+- **Other models.** Claude Desktop receives models from other providers as aliases.
+- **Tool search.** Tool search stays on for every model. Ori now requires Claude Code 2.1.305.
+- **Empty picker.** A refresh keeps an empty restricted picker when the policy allows no usable models.
+- **Reset.** Reset works after an Ori 0.15.7 setup. Reset also works after an administrator changes models.
+- **Caches.** Ori narrows the outage and refusal caches. Ori tracks which settings it owns.
+
+## Launchers: Pi, OpenCode and setup
+
+- **Model lists.** Pi, OpenCode and the other external launchers follow the administrator Profile model list.
+- **Pi start model.** Pi finds the start model inside the filtered catalog. Pi also expands routing variants.
+- **User data.** A failed reset, rerun or refresh keeps your data. Setup keeps a list item that you already had and does not add a copy.
+
+## Managed machines and organization policy
+
+- **Alias targets.** The shared model policy admits the exact target of a listed alias. This applies to Pi, OpenCode and ZCode.
+- **Desktop models.** The desktop app follows `ORI_MODELS` and `ORI_MODEL` locally. The app keeps this state correct at startup, refresh and turn dispatch.
+- **Managed launcher.** The managed launcher supports the same config keys, the Ori Code harness and catalog v2. The launcher has the same version gate and refusal exit codes.
+- **Profile names.** Ori looks up a profile and its harness pins by its own key. A built-in object member name is no longer a profile.
+
+## Schedules
+
+- **One-shot schedules.** A schedule can run once at a set time with `at`. Self-removing schedules are gone.
+
+## Intern server
+
+- **Connections.** The intern server reads the connections list once for each person in a turn. A turn starts on the cached list.
+- **Stable tools.** The intern server keeps connection context. Tool lists in shared threads stay stable.
+- **Git author.** Git commits use the GitHub identity of the acting member.
+- **Saved model.** An upgrade carries the saved dashboard model into `ori.md`.
+- **Introductions.** The intern no longer introduces itself without a prompt.
+- **Platform skills.** The intern server offers the skills of the platform server that is marked for skills.
+
+## Agent runtime
+
+- **Built-in skills.** The runtime has built-in skills for pull request follow-through and release watching.
+- **Self-improve.** The runtime has a weekly self-improve built-in feature.
+- **Run queue.** The runtime queues top-level runs past a CPU-based slot limit.
+- **Store writes.** One writer commits queued writes together.
+- **Workspace watcher.** The workspace watcher no longer reacts to file opens.
+- **Intern tools.** The intern image adds `jq`, `rg`, `python3` and common CLI, document, media and Python tools. The default `PATH` includes `~/.local/bin`. The default locale is UTF-8 and the default time zone is UTC.
+- **Temporary files.** The runtime respects `ORI_TMPDIR` and `TMPDIR`.
+- **Local MCP servers.** Ori no longer runs your local MCP servers on your attached machine.
+
+## Agent runtime: tools and context
+
+- **MCP output.** The runtime caps the text output of a top-level MCP tool at 64 KiB.
+- **run_command.** The maximum wait before `run_command` goes async is now 60 seconds.
+- **Prompt caching.** The first turn puts the baseline context before user input. This improves prompt caching.
+- **Tool search.** Tool search sends only the changes to deferred tools.
+- **Web search.** The OpenRouter provider drops the web search include when the hosted tool is removed.
+- **MCP reconnect.** The MCP host reconnects URL servers with a headers helper when the environment connects.
+
+## Agent runtime: compaction and sessions
+
+- **Compaction order.** Overflow compaction trims the oldest tool results first.
+- **Compaction progress.** The runtime saves chunked compaction progress. The runtime pauses restart loops.
+- **Skipped compaction.** A skipped compaction keeps its added items.
+- **Task notices.** The runtime folds task notices into a running turn.
+- **Background tasks.** A background task keeps its detached state when it claims a thread.
+- **Error reports.** Thread cancel and session cancel report store errors. Session upgrades report errors that do not come from corrupt data.
+- **Resumed sessions.** The runtime counts only the sessions that opened.
+- **Uploads.** A repeated blob upload with a different body no longer matches the first upload.
+- **Handshakes.** The runtime stops connection tasks when the environment handshake fails or stops.
+
+## Feature authoring
+
+- **Feature tag.** The harness tags the turns and runs of a feature with `ori.feature`.
+- **Mini features.** The mini features API fills gaps for swarm features.
+- **Event streams.** Mini features skip stream comments and empty blocks. Mini features handle line breaks across chunks.
+
+## Telemetry
+
+- **Own collector.** Ori can send telemetry to your own OTLP collector. Ori redacts static secrets.
+- **Crash data.** The runtime and the desktop app flush telemetry on a crash. The runtime logs errors and follows `OTEL_SERVICE_NAME`.
+- **Standards.** Traces follow the OpenTelemetry GenAI and MCP conventions more fully.
+- **Cache misses.** Traces and OpenRouter metadata include prompt cache miss diagnostics.
+- **Latency traces.** Traces show connection waits during input admission. Desktop traces show the first output.
+- **Collector replies.** Ori reads collector replies within a size limit.
+- **Vault tunnel.** Below the Full level, the vault tunnel sends no destination host and no free-text reason. The No content level keeps the error type in logs.
+
+</Update>
 <Update label="0.18.5" description="December 10, 2026" tags={["Patch"]} rss={{ title: "Ori 0.18.5", description: "Ori 0.18.5 removes the telemetry Off level from the desktop app and from the launch settings catalog." }}>
 
 Ori 0.18.5 removes the telemetry Off level from the desktop app and from the launch settings catalog. The desktop Privacy pane shows the current telemetry level. The release also fixes reply sources and notice actions in the desktop app.
