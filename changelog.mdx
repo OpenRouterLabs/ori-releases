@@ -18,6 +18,17 @@ rss: true
 
 Curated release notes for the Ori CLI, newest version first. If you are new to Ori, start with [Ori Harness](/guides/ori/harness), which covers installing Ori and running your existing agent CLI. [File Writing](/guides/ori/files) explains what Ori puts in your project.
 
+<Update label="0.20.3" description="December 21, 2026" tags={["Patch"]} rss={{ title: "Ori 0.20.3", description: "The redesigned desktop interface is now the only look in Ori." }}>
+
+The redesigned desktop interface is now the only look in Ori.
+
+- When you paste more than 1,000 characters or 15 lines into the desktop app, Ori turns the text into a viewable tile.
+- Selecting text in the desktop app now offers Quote as the only action and drops the separate Comment button.
+- In the TUI, `Tab` is now reserved for completion, and you can press `Ctrl+X Ctrl+S` to send pending steers.
+- If you move an artifact's file on disk, it now leaves the workspace and loses its public token.
+- The agent API now scopes its idempotency cache by caller identity.
+
+</Update>
 <Update label="0.20.2" description="December 18, 2026" tags={["Patch"]} rss={{ title: "Ori 0.20.2", description: "Ori 0.20.2 makes the desktop app open at once and improves desktop connections behind proxies." }}>
 
 Ori 0.20.2 makes the desktop app open at once and improves desktop connections behind proxies. Slack sends eligible member posts through Slack MCP. The Claude import is now faster and more reliable. The release also improves artifacts in store mode, the chat TUI, schedules and telemetry.
